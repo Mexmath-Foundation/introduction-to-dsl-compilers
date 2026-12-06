@@ -9,6 +9,7 @@ dependencies = [
     "jinja2>=3.1",
     "fsm-lang",
     "atm-lang",
+    "capstone-lang",
     "mmdc>=0.7.0",
 ]
 
@@ -19,6 +20,7 @@ dependencies = [
 [tool.uv.sources]
 fsm-lang = { path = "topic-7/examples/step-7-generator-plugin", editable = true }
 atm-lang = { path = "topic-7/plugin", editable = true }
+capstone-lang = { path = "capstone/plugin", editable = true }
 
 [dependency-groups]
 dev = [
@@ -44,6 +46,7 @@ pythonpath = [
     "topic-5",
     "topic-6",
     "topic-7",
+    "capstone",
 ]
 testpaths = [
     "topic-1",
@@ -53,4 +56,5 @@ testpaths = [
     "topic-5",
     "topic-6",
     "topic-7",
+    "capstone",
 ]

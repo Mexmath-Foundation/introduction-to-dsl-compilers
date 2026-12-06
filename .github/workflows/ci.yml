@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - "topic-*"
+      - capstone
       - main
 
 jobs:
@@ -37,15 +38,15 @@ jobs:
               # First push or unknown base: fall back to the last commit.
               changed=$(git diff --name-only "$GITHUB_SHA~1" "$GITHUB_SHA" 2>/dev/null || true)
             fi
-            topics=$(printf '%s\n' "$changed" | grep -oE '^topic-[0-9]+' | sort -u | xargs || true)
+            topics=$(printf '%s\n' "$changed" | grep -oE '^(topic-[0-9]+|capstone)' | sort -u | xargs || true)
             if [[ -z "$topics" ]]; then
               echo "No topic folders changed; running lint and format checks only."
             fi
             echo "topics=$topics" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if [[ ! "$BRANCH" =~ ^topic-[0-9]+$ ]]; then
-            echo "::error::Branch '$BRANCH' does not follow the 'topic-N' naming convention (e.g. 'topic-1'). Rename the branch and push again."
+          if [[ ! "$BRANCH" =~ ^(topic-[0-9]+|capstone)$ ]]; then
+            echo "::error::Branch '$BRANCH' does not follow the 'topic-N' naming convention (e.g. 'topic-1'; 'capstone' for the capstone). Rename the branch and push again."
             exit 1
           fi
           if [[ ! -d "$BRANCH" ]]; then

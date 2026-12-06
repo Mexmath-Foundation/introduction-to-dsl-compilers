@@ -1,0 +1,7 @@
+// Capstone: the grammar of your language. This placeholder accepts one line and
+// nothing else; replace it. Name the rules after the things the user talks about,
+// and keep the names: DESIGN.md's "The model" table and the visitors use them.
+
+Program:
+    'program' name=ID
+;

@@ -187,7 +187,8 @@ named exactly after the topic folder:
 * `topic-1` for Topic 1;
 * `topic-2` for Topic 2;
 * ...
-* `topic-n` for Topic n.
+* `topic-n` for Topic n;
+* `capstone` for the capstone project (folder `capstone`).
 
 The naming convention is used by the GitHub Actions build to run only the tests related to
 the topic you are working on: for the branch `topic-1` only the tests in the `topic-1` folder
@@ -287,3 +288,5 @@ uv run pytest topic-<n>
 * [Topic 4: Execution Plan Policy](topic-4/README.md)
 * [Topic 5: An ATM Description Language in textX](topic-5/README.md)
 * [Topic 6: Semantic Rules for the ATM Language](topic-6/README.md)
+* [Topic 7: Translating the ATM Language](topic-7/README.md)
+* [Capstone: a DSL of your own, end to end](capstone/README.md)

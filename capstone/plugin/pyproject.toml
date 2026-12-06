@@ -1,0 +1,27 @@
+[project]
+name = "capstone-lang"
+version = "0.1.0"
+description = "The capstone language as a textX plugin -- a registered language, its rules and its generators"
+requires-python = ">=3.10"
+dependencies = ["textx>=4.0", "jinja2>=3.1"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["capstone_lang"]
+
+# textX discovers languages and generators through these two entry-point groups
+# (topic-7/examples/step-7-generator-plugin explains them). The entry-point KEYS below
+# are arbitrary labels; the language's name and file extension are the arguments of the
+# @language decorator in capstone_lang/__init__.py, and a generator's target is the second
+# argument of its @generator decorator. Add one line per generator you register. The root
+# pyproject.toml installs this package as an editable path dependency, so `uv sync` is all
+# it takes; after changing THIS file (not the Python code) run
+# `uv sync --reinstall-package capstone-lang`.
+[project.entry-points.textx_languages]
+capstone = "capstone_lang:capstone_language"
+
+[project.entry-points.textx_generators]
+capstone_text = "capstone_lang:text_generator"

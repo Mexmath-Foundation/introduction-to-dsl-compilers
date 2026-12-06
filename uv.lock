@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 
 [[package]]
@@ -21,6 +21,21 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "textx", specifier = ">=4.0" }]
+
+[[package]]
+name = "capstone-lang"
+version = "0.1.0"
+source = { editable = "capstone/plugin" }
+dependencies = [
+    { name = "jinja2" },
+    { name = "textx" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "jinja2", specifier = ">=3.1" },
+    { name = "textx", specifier = ">=4.0" },
+]
 
 [[package]]
 name = "click"
@@ -138,6 +153,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "atm-lang" },
+    { name = "capstone-lang" },
     { name = "fsm-lang" },
     { name = "jinja2" },
     { name = "mmdc" },
@@ -154,6 +170,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "atm-lang", editable = "topic-7/plugin" },
+    { name = "capstone-lang", editable = "capstone/plugin" },
     { name = "fsm-lang", editable = "topic-7/examples/step-7-generator-plugin" },
     { name = "jinja2", specifier = ">=3.1" },
     { name = "mmdc", specifier = ">=0.7.0" },
